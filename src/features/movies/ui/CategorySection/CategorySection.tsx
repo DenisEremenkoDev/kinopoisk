@@ -15,7 +15,7 @@ export const CategorySection = ({ header, category }: Props) => {
 
   return (
     <div>
-      <h1>{header}</h1>
+      <h2>{header}</h2>
       <Link to={`category/${category}`}>View More</Link>
       <div className={s.list}>
         {cardsSlice ? (

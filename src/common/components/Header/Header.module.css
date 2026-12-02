@@ -1,6 +1,10 @@
 .header {
+  background: var(--surface);
+}
+
+.inner {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
 }
 
@@ -17,8 +21,11 @@
 .link {
   text-decoration: none;
   margin: 20px;
+  padding: 4px 12px;
+  border-radius: 999px;
 }
 
 .active {
-  color: red;
+  background: var(--surface-active);
+  color: var(--text);
 }

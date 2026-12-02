@@ -18,56 +18,58 @@ export const Header = () => {
 
   return (
     <header className={s.header}>
-      <Link to="/">
-        <img src={logo} alt="TMDB" className={s.logo} />
-      </Link>
+      <div className={`container ${s.inner}`}>
+        <Link to="/">
+          <img src={logo} alt="TMDB" className={s.logo} />
+        </Link>
 
-      <nav>
-        <ul className={s.list}>
-          <li>
-            <NavLink to="/" end className={getLinksClass}>
-              Main
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/category/popular" className={getLinksClass}>
-              Category Movies
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/filtered"
+        <nav>
+          <ul className={s.list}>
+            <li>
+              <NavLink to="/" end className={getLinksClass}>
+                Main
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/category/popular" className={getLinksClass}>
+                Category Movies
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/filtered"
 
-              className={getLinksClass}
-            >
-              Filtered Movies
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/search"
+                className={getLinksClass}
+              >
+                Filtered Movies
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/search"
 
-              className={getLinksClass}
-            >
-              Search
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/favorites"
+                className={getLinksClass}
+              >
+                Search
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/favorites"
 
-              className={getLinksClass}
-            >
-              Favorites
-            </NavLink>
-          </li>
-        </ul>
-      </nav>
+                className={getLinksClass}
+              >
+                Favorites
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
 
-      <div>
-        <button type={'button'} onClick={themeHandler}>
-          {mode === 'dark' ? 'light' : 'dark'}
-        </button>
+        <div>
+          <button type={'button'} onClick={themeHandler}>
+            {mode === 'dark' ? 'light' : 'dark'}
+          </button>
+        </div>
       </div>
     </header>
   );
