@@ -11,9 +11,18 @@ export const WelcomeBackground = ({ movies }: Props) => {
     const randomIndex = Math.floor(Math.random() * movies.length);
     return movies[randomIndex];
   });
-  const imageUrl = getImageUrl(selectedMovie.backdrop_path);
+  const imageUrl = getImageUrl(selectedMovie.backdrop_path, 'w1280');
 
   return (
-    <div className={s.box} style={imageUrl ? { backgroundImage: `url(${imageUrl})` } : undefined} />
+    <div
+      className={s.box}
+      style={
+        imageUrl
+          ? {
+              backgroundImage: `linear-gradient(rgba(0, 0, 0, 0) 0%, #121212 80%), url(${imageUrl})`,
+            }
+          : undefined
+      }
+    />
   );
 };
