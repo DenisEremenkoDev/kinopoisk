@@ -21,21 +21,21 @@ export const MovieCard = ({ movie }: Props) => {
 
   return (
     <Link to={`/movie/${movie.id}`} className={s.card}>
-      {posterUrl ? (
-        <img alt={movie.title} src={posterUrl} />
-      ) : (
-        <img src={noPoster} alt={movie.title} />
-      )}
+      <div className={s.wrapper}>
+        {posterUrl ? (
+          <img alt={movie.title} src={posterUrl} />
+        ) : (
+          <img src={noPoster} alt={movie.title} />
+        )}
+        <span className={color === 'red' ? s.red : color === 'yellow' ? s.yellow : s.green}>
+          {movie.vote_average.toFixed(1)}
+        </span>
 
+        <button type="button" onClick={likeHandler}>
+          🤍
+        </button>
+      </div>
       <h3>{movie.title}</h3>
-
-      <span className={color === 'red' ? s.red : color === 'yellow' ? s.yellow : s.green}>
-        {movie.vote_average}
-      </span>
-
-      <button type="button" onClick={likeHandler}>
-        ❤️
-      </button>
     </Link>
   );
 };
