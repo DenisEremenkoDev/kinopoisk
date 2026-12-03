@@ -7,6 +7,7 @@
 .welcome {
   position: relative;
   color: #f8fafc;
+  margin-bottom: 48px;
 }
 .search {
   display: flex;
