@@ -1,4 +1,4 @@
-type ImageSize = 'w200' | 'w500' | 'original';
+type ImageSize = 'w200' | 'w500' | 'w1280' | 'original';
 
 const BASE_URL = 'https://image.tmdb.org/t/p/';
 
