@@ -17,3 +17,19 @@
   bottom: 0;
   align-items: center;
 }
+.title {
+  font-size: 48px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin: 0;
+}
+.subtitle {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}

@@ -1,5 +1,6 @@
 import { type ChangeEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import s from './SearchForm.module.css';
 
 export const SearchForm = () => {
   const [textSearch, setTextSearch] = useState('');
@@ -17,13 +18,14 @@ export const SearchForm = () => {
   const disabledButton = textSearch.trim().length === 0;
 
   return (
-    <div>
+    <div className={s.indent}>
       <input
+        className={s.input}
         value={textSearch}
         placeholder={'Search for a movie'}
         onChange={(e) => valueHandler(e)}
       />
-      <button onClick={buttonHandler} disabled={disabledButton}>
+      <button className={s.button} onClick={buttonHandler} disabled={disabledButton}>
         Search
       </button>
     </div>

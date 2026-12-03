@@ -12,9 +12,9 @@ export const Welcome = () => {
   return (
     <div className={s.welcome}>
       <div className={s.search}>
-        <div className="container">
-          <h1>Welcome</h1>
-          <p>Browse highlighted titles from TMDB</p>
+        <div className={`container ${s.content}`}>
+          <h1 className={s.title}>Welcome</h1>
+          <h2 className={s.subtitle}>Browse highlighted titles from TMDB</h2>
           <SearchForm />
         </div>
       </div>
