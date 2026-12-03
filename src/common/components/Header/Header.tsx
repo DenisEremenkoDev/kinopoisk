@@ -66,8 +66,13 @@ export const Header = () => {
         </nav>
 
         <div>
-          <button type={'button'} onClick={themeHandler}>
-            {mode === 'dark' ? 'light' : 'dark'}
+          <button
+            aria-label="Switch theme"
+            className={s.themeButton}
+            type={'button'}
+            onClick={themeHandler}
+          >
+            {mode === 'dark' ? '☀️' : '🌙'}
           </button>
         </div>
       </div>
