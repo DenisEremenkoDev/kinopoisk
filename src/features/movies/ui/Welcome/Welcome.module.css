@@ -1,0 +1,36 @@
+.box {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 70vh;
+}
+.welcome {
+  position: relative;
+  color: #f8fafc;
+  margin-bottom: 48px;
+}
+.search {
+  display: flex;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  align-items: center;
+}
+.title {
+  font-size: 48px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin: 0;
+}
+.subtitle {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
