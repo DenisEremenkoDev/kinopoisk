@@ -7,16 +7,18 @@
   --surface-active: #e2e8f0;
   --accent: #4f46e5;
   --text-muted: #64748b;
+  --border: #e2e8f0;
 }
 
 [data-theme='dark'] {
-  --bg: #141c2c;
+  --bg: #0d1325;
   --text: #f8fafc;
   --link-active: #90cea1;
   --surface: #141c2c;
   --surface-active: #2a3556;
   --accent: #3b4fc0;
   --text-muted: #94a3b8;
+  --border: #222c46;
 }
 
 body {
