@@ -1,0 +1,19 @@
+.section {
+  margin: 0 0 48px;
+}
+
+.wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.subtitle {
+  font-weight: 400;
+}

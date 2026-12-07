@@ -2,7 +2,7 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { RootState } from '@/app/store';
 import type { Movie } from '@/features/movies/api/moviesApi.types';
 
-type MovieSpecific = Omit<Movie, 'backdrop_path'>;
+export type MovieSpecific = Omit<Movie, 'backdrop_path'>;
 type MovieFavorites = Record<number, MovieSpecific>;
 type MovieState = { favorites: MovieFavorites };
 

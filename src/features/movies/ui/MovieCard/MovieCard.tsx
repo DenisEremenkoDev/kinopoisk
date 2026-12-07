@@ -1,15 +1,18 @@
 import { Link } from 'react-router-dom';
-import type { Movie } from '@/features/movies/api/moviesApi.types';
 import { getImageUrl } from '@/common/utils/getImageUrl';
 import noPoster from '@/assets/noPoster.jpeg';
 import { getRatingColor } from '@/common/utils/getRatingColor';
 import s from './MovieCard.module.css';
 import { useAppDispatch } from '@/common/hooks/useAppDispatch';
-import { selectFavorite, toggleFavorite } from '@/features/favorites/favoriteSlice';
+import {
+  type MovieSpecific,
+  selectFavorite,
+  toggleFavorite,
+} from '@/features/favorites/favoriteSlice';
 import { useAppSelector } from '@/common/hooks/useAppSelector';
 
 type Props = {
-  movie: Movie;
+  movie: MovieSpecific;
 };
 
 export const MovieCard = ({ movie }: Props) => {
