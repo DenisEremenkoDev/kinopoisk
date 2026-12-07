@@ -3,7 +3,7 @@ import { Layout } from '@/app/Layout';
 import { CategoryPage } from '@/pages/CategoryPage';
 import { FilteredPage } from '@/pages/FilteredPage';
 import { SearchPage } from '@/pages/SearchPage';
-import { FavoritesPage } from '@/pages/FavoritesPage';
+import { FavoritesPage } from '@/pages/FavoritesPage/FavoritesPage';
 import { MovieDetailsPage } from '@/pages/MovieDetailsPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { MainPage } from '@/pages/MainPage';

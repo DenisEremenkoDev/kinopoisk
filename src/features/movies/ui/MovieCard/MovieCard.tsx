@@ -1,20 +1,30 @@
 import { Link } from 'react-router-dom';
-import type { Movie } from '@/features/movies/api/moviesApi.types';
 import { getImageUrl } from '@/common/utils/getImageUrl';
 import noPoster from '@/assets/noPoster.jpeg';
 import { getRatingColor } from '@/common/utils/getRatingColor';
 import s from './MovieCard.module.css';
+import { useAppDispatch } from '@/common/hooks/useAppDispatch';
+import {
+  type MovieSpecific,
+  selectFavorite,
+  toggleFavorite,
+} from '@/features/favorites/favoriteSlice';
+import { useAppSelector } from '@/common/hooks/useAppSelector';
 
 type Props = {
-  movie: Movie;
+  movie: MovieSpecific;
 };
 
 export const MovieCard = ({ movie }: Props) => {
   const posterUrl = getImageUrl(movie.poster_path);
+  const dispatch = useAppDispatch();
+  const favorite = useAppSelector(selectFavorite);
+
+  const isFavorite = Object.hasOwn(favorite, movie.id);
 
   const likeHandler = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    // логику избранного добавим на этапе 5
+    e.preventDefault();
+    dispatch(toggleFavorite(movie));
   };
 
   const color = getRatingColor(movie.vote_average);
@@ -31,8 +41,8 @@ export const MovieCard = ({ movie }: Props) => {
           {movie.vote_average.toFixed(1)}
         </span>
 
-        <button type="button" onClick={likeHandler}>
-          🤍
+        <button type="button" onClick={likeHandler} className={isFavorite ? s.favorite : ''}>
+          {isFavorite ? '❤️' : '🤍'}
         </button>
       </div>
       <h3>{movie.title}</h3>
