@@ -10,7 +10,7 @@ type Props = {
 };
 
 export const CategorySection = ({ header, category }: Props) => {
-  const movies = useMovieCategoryQuery({category,page:1});
+  const movies = useMovieCategoryQuery({ category, page: 1 });
   const cardsSlice = movies.data?.results.slice(0, 6);
 
   return (

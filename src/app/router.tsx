@@ -1,6 +1,6 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { Layout } from '@/app/Layout';
-import { CategoryPage } from '@/pages/CategoryPage';
+import { CategoryPage } from '@/pages/CategoryPage/CategoryPage';
 import { FilteredPage } from '@/pages/FilteredPage';
 import { SearchPage } from '@/pages/SearchPage';
 import { FavoritesPage } from '@/pages/FavoritesPage/FavoritesPage';
