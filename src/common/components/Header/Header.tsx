@@ -31,7 +31,7 @@ export const Header = () => {
               </NavLink>
             </li>
             <li>
-              <NavLink to="/category/popular" className={getLinksClass}>
+              <NavLink to="/category" className={getLinksClass}>
                 Category Movies
               </NavLink>
             </li>
