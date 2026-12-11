@@ -14,7 +14,7 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <MainPage /> },
-      { path: 'category/:type', element: <CategoryPage /> },
+      { path: 'category', element: <CategoryPage /> },
       { path: 'filtered', element: <FilteredPage /> },
       { path: 'search', element: <SearchPage /> },
       { path: 'favorites', element: <FavoritesPage /> },
