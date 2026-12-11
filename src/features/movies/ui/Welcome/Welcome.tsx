@@ -5,8 +5,7 @@ import { WelcomeBackground } from '@/features/movies/ui/Welcome/WelcomeBackgroun
 import { SearchForm } from '@/features/movies/ui/Welcome/SearchForm';
 
 export const Welcome = () => {
-  const moviesPopular = useMovieCategoryQuery(movieLists.Popular);
-
+  const moviesPopular = useMovieCategoryQuery({ category: movieLists.Popular, page: 1 });
   const filteredMovies = moviesPopular.data?.results.filter((m) => m.backdrop_path) ?? [];
 
   return (

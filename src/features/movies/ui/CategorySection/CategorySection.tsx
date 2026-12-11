@@ -10,14 +10,14 @@ type Props = {
 };
 
 export const CategorySection = ({ header, category }: Props) => {
-  const movies = useMovieCategoryQuery(category);
+  const movies = useMovieCategoryQuery({ category, page: 1 });
   const cardsSlice = movies.data?.results.slice(0, 6);
 
   return (
     <div className={s.section}>
       <div className={s.wrapper}>
         <h2>{header}</h2>
-        <Link className={s.link} to={`category/${category}`}>
+        <Link className={s.link} to={`/category?category=${category}`}>
           View More
         </Link>
       </div>

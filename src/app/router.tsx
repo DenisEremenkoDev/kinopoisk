@@ -1,6 +1,6 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { Layout } from '@/app/Layout';
-import { CategoryPage } from '@/pages/CategoryPage';
+import { CategoryPage } from '@/pages/CategoryPage/CategoryPage';
 import { FilteredPage } from '@/pages/FilteredPage';
 import { SearchPage } from '@/pages/SearchPage';
 import { FavoritesPage } from '@/pages/FavoritesPage/FavoritesPage';
@@ -14,7 +14,7 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <MainPage /> },
-      { path: 'category/:type', element: <CategoryPage /> },
+      { path: 'category', element: <CategoryPage /> },
       { path: 'filtered', element: <FilteredPage /> },
       { path: 'search', element: <SearchPage /> },
       { path: 'favorites', element: <FavoritesPage /> },
