@@ -1,9 +1,13 @@
 import { useSearchParams } from 'react-router-dom';
-import { movieLists, type MovieListsType } from '@/features/movies/model/movieLists';
+import {
+  movieLists,
+  movieListsDisplay,
+  type MovieListsType,
+} from '@/features/movies/model/movieLists';
 import { useMovieCategoryQuery } from '@/features/movies/api/moviesApi';
 import { MovieCard } from '@/features/movies/ui/MovieCard/MovieCard';
 import { Pagination } from '@/common/components/Pagination/Pagination';
-import s from '@/features/movies/ui/CategorySection/CategorySection.module.css';
+import s from '@/pages/CategoryPage/CategoryPage.module.css';
 
 export const CategoryPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -19,6 +23,15 @@ export const CategoryPage = () => {
   const moviesRequest = useMovieCategoryQuery({ category, page });
   const movies = moviesRequest.data;
 
+  const handleCategoryChange = (newCategory: MovieListsType) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.set('category', newCategory);
+      next.set('page', '1');
+      return next;
+    });
+  };
+
   const handlePageChange = (newPage: number) => {
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev);
@@ -28,7 +41,21 @@ export const CategoryPage = () => {
   };
 
   return (
-    <div className={s.section}>
+    <div className={'container'}>
+      <div className={s.wrapper}>
+        {Object.values(movieLists).map((value) => (
+          <button
+            onClick={() => handleCategoryChange(value)}
+            type="button"
+            key={value}
+            className={value === category ? `${s.active} ${s.button}` : s.button}
+          >
+            {movieListsDisplay[value]}
+          </button>
+        ))}
+      </div>
+      <h1 className={s.subtitle}>{`${movieListsDisplay[category]} Movies`}</h1>
+
       <div className={s.list}>
         {movies ? (
           movies.results.map((card) => {
@@ -38,7 +65,7 @@ export const CategoryPage = () => {
           <span>Loading...</span>
         )}
       </div>
-      <div>
+      <div className={s.pagination}>
         {movies && (
           <Pagination page={page} totalPages={movies.total_pages} onPageChange={handlePageChange} />
         )}

@@ -1,13 +1,38 @@
-.section {
-  margin: 0 0 48px;
-}
 .list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-template-columns: repeat(5, minmax(160px, 1fr));
   gap: 16px;
 }
+
+.button {
+  width: 100px;
+  height: 35px;
+  border-radius: 999px;
+  color: var(--text);
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.active {
+  background-color: rgb(37, 99, 235);
+  color: var(--text);
+  border-color: rgb(37, 99, 235);
+}
+
 .wrapper {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 20px 0 0;
+}
+.subtitle {
+  font-weight: 600;
+  font-size: 23px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
 }
