@@ -1,33 +1,42 @@
-import { type ChangeEvent, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import {type ChangeEvent, useEffect, useState} from 'react';
+import {useNavigate, useSearchParams} from 'react-router-dom';
 import s from './SearchForm.module.css';
 
 export const SearchForm = () => {
-  const [textSearch, setTextSearch] = useState('');
-  const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const searchUrl = searchParams.get('query') ?? ''
 
-  const valueHandler = (e: ChangeEvent<HTMLInputElement>) => {
-    setTextSearch(e.target.value);
-  };
+    const [textSearch, setTextSearch] = useState(searchUrl);
+    const navigate = useNavigate();
 
-  const buttonHandler = () => {
-    const trimText = textSearch.trim();
-    navigate(`/search?query=${encodeURIComponent(trimText)}`);
-  };
+  useEffect(()=>{
+      setTextSearch(searchUrl);
+   }, [searchUrl]);
 
-  const disabledButton = textSearch.trim().length === 0;
+    const valueHandler = (e: ChangeEvent<HTMLInputElement>) => {
+        setTextSearch(e.target.value);
+    };
 
-  return (
-    <div className={s.indent}>
-      <input
-        className={s.input}
-        value={textSearch}
-        placeholder={'Search for a movie'}
-        onChange={(e) => valueHandler(e)}
-      />
-      <button className={s.button} onClick={buttonHandler} disabled={disabledButton}>
-        Search
-      </button>
-    </div>
-  );
+    const buttonHandler = () => {
+        const trimText = textSearch.trim();
+        if (trimText.length < 1) return;
+        navigate(`/search?query=${encodeURIComponent(trimText)}`);
+    };
+
+    const disabledButton = textSearch.trim().length === 0;
+
+    return (
+        <div className={s.indent}>
+            <input
+                className={s.input}
+                value={textSearch}
+                placeholder={'Search for a movie'}
+                onKeyDown={(e) => e.key === 'Enter' && buttonHandler()}
+                onChange={(e) => valueHandler(e)}
+            />
+            <button className={s.button} onClick={buttonHandler} disabled={disabledButton}>
+                Search
+            </button>
+        </div>
+    );
 };
