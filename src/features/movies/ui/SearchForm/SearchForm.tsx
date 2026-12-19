@@ -1,4 +1,4 @@
-import {type ChangeEvent, useEffect, useState} from 'react';
+import {type ChangeEvent, useState} from 'react';
 import {useNavigate, useSearchParams} from 'react-router-dom';
 import s from './SearchForm.module.css';
 
@@ -8,10 +8,6 @@ export const SearchForm = () => {
 
     const [textSearch, setTextSearch] = useState(searchUrl);
     const navigate = useNavigate();
-
-  useEffect(()=>{
-      setTextSearch(searchUrl);
-   }, [searchUrl]);
 
     const valueHandler = (e: ChangeEvent<HTMLInputElement>) => {
         if (e.target.value.trim() === '' && searchUrl) {
