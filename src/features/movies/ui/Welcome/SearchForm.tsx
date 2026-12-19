@@ -14,6 +14,10 @@ export const SearchForm = () => {
    }, [searchUrl]);
 
     const valueHandler = (e: ChangeEvent<HTMLInputElement>) => {
+        if (e.target.value.trim() === '' && searchUrl) {
+            navigate('/search');
+
+        }
         setTextSearch(e.target.value);
     };
 
@@ -31,6 +35,7 @@ export const SearchForm = () => {
                 className={s.input}
                 value={textSearch}
                 placeholder={'Search for a movie'}
+                type="search"
                 onKeyDown={(e) => e.key === 'Enter' && buttonHandler()}
                 onChange={(e) => valueHandler(e)}
             />

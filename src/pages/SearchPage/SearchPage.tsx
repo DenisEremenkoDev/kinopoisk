@@ -2,7 +2,7 @@ import {useSearchParams} from "react-router-dom";
 import {useSearchMovieQuery} from "@/features/movies/api/moviesApi";
 import {MovieCard} from "@/features/movies/ui/MovieCard/MovieCard";
 import {Pagination} from "@/common/components/Pagination/Pagination";
-import {SearchForm} from "@/features/movies/ui/Welcome/SearchForm";
+import {SearchForm} from "@/features/movies/ui/Welcome/SearchForm"; 
 
 export const SearchPage = () => {
 
