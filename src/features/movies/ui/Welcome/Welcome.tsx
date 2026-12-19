@@ -2,7 +2,7 @@ import { useMovieCategoryQuery } from '@/features/movies/api/moviesApi';
 import { movieLists } from '@/features/movies/model/movieLists';
 import s from './Welcome.module.css';
 import { WelcomeBackground } from '@/features/movies/ui/Welcome/WelcomeBackground';
-import { SearchForm } from '@/features/movies/ui/Welcome/SearchForm';
+import { SearchForm } from '@/features/movies/ui/SearchForm/SearchForm';
 
 export const Welcome = () => {
   const moviesPopular = useMovieCategoryQuery({ category: movieLists.Popular, page: 1 });
