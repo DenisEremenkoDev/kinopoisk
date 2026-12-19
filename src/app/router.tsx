@@ -2,7 +2,7 @@ import { createBrowserRouter } from 'react-router-dom';
 import { Layout } from '@/app/Layout';
 import { CategoryPage } from '@/pages/CategoryPage/CategoryPage';
 import { FilteredPage } from '@/pages/FilteredPage';
-import { SearchPage } from '@/pages/SearchPage';
+import { SearchPage } from '@/pages/SearchPage/SearchPage';
 import { FavoritesPage } from '@/pages/FavoritesPage/FavoritesPage';
 import { MovieDetailsPage } from '@/pages/MovieDetailsPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
