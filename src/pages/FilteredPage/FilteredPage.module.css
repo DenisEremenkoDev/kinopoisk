@@ -1,0 +1,10 @@
+.list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(160px, 1fr));
+    gap: 16px;
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0;
+}
