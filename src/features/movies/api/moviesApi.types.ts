@@ -8,7 +8,7 @@ export type MovieCategoryParams = {
   category: MovieListsType;
   page: number;
 };
-export type  MovieSearch ={
-  search: string,
+export type MovieSearch = {
+  search: string;
   page: number;
-}
+};
