@@ -14,3 +14,15 @@ export const moviesResponseSchema = z.object({
   total_pages: z.number().int(),
   total_results: z.number().int(),
 });
+
+
+
+export const genreSchema = z.object({
+  id:z.number().int(),
+  name: z.string(),
+})
+
+export const GenresResponseSchema = z.object({
+  genres: z.array(genreSchema),
+})
+

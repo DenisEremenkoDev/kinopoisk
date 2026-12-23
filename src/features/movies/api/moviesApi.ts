@@ -1,5 +1,6 @@
 import { baseApi } from '@/app/baseApi';
 import type {
+  GenresResponse,
   MovieCategoryParams,
   MovieSearch,
   MoviesResponse,
@@ -18,7 +19,10 @@ export const moviesApi = baseApi.injectEndpoints({
       query: (filters) =>
         `discover/movie?sort_by=${filters.sortBy}&vote_average.gte=${filters.ratingFrom}&vote_average.lte=${filters.ratingTo}&with_genres=${filters.genres.join(',')}&page=${filters.page}`,
     }),
+    genresFilter: build.query<GenresResponse, void>({
+      query: () => `genre/movie/list`,
+    }),
   }),
 });
 
-export const { useMovieCategoryQuery, useSearchMovieQuery, useDiscoverMoviesQuery } = moviesApi;
+export const { useMovieCategoryQuery, useSearchMovieQuery, useDiscoverMoviesQuery,useGenresFilterQuery } = moviesApi;
